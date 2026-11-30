@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خطة التسويق عبر المؤثرين | مربع الشطرنج Chess Square &amp; KAAF Group</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cairo & IBM Plex Sans Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        kaaf: {
+                            navy: '#040D1A',
+                            navyDeep: '#020710',
+                            blue: '#0A4C86',
+                            blueLight: '#1C75C8',
+                            blueDeep: '#05233E',
+                            slate: '#0A182E',
+                            cardBg: '#0E2240',
+                            border: '#1D3B66',
+                            gold: '#D4AF37',
+                            goldLight: '#F6DF90',
+                            amber: '#E59F24',
+                            cyan: '#06B6D4',
+                            cyanLight: '#67E8F9',
+                            emerald: '#10B981',
+                            emeraldLight: '#6EE7B7',
+                            purple: '#7C3AED',
+                            purpleLight: '#A78BFA'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        ibm: ['IBM Plex Sans Arabic', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'glow-gold': '0 0 42px -10px rgba(212, 175, 55, 0.55)',
+                        'glow-blue': '0 0 42px -10px rgba(28, 117, 200, 0.6)',
+                        'glow-cyan': '0 0 42px -10px rgba(6, 182, 212, 0.5)',
+                        'web-card': '0 22px 45px -15px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(255, 255, 255, 0.08)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+            background-color: #020710;
+            color: #F1F5F9;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Fullscreen Interactive Canvas */
+        #interactive-bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.85;
+        }
+
+        /* Ambient Orbs */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(125px);
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.22;
+            animation: orb-drift 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes orb-drift {
+            0% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(35px, -25px) scale(1.07); }
+            100% { transform: translate(-25px, 30px) scale(0.95); }
+        }
+
+        /* Top Brand Gradient Ribbon */
+        .kaaf-gold-ribbon {
+            background: linear-gradient(90deg, 
+                #0A4C86 0%, 
+                #06B6D4 30%, 
+                #D4AF37 65%, 
+                #F6DF90 100%
+            );
+            height: 4px;
+        }
+
+        /* Subtle Chessboard Grid Pattern */
+        .chess-grid {
+            background-image: 
+                linear-gradient(45deg, rgba(212, 175, 55, 0.04) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(212, 175, 55, 0.04) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, rgba(212, 175, 55, 0.04) 75%),
+                linear-gradient(-45deg, transparent 75%, rgba(212, 175, 55, 0.04) 75%);
+            background-size: 48px 48px;
+            background-position: 0 0, 0 24px, 24px -24px, -24px 0;
+        }
+
+        /* Glassmorphic Cards */
+        .glass-navy {
+            background: linear-gradient(135deg, rgba(14, 34, 64, 0.84) 0%, rgba(5, 14, 28, 0.95) 100%);
+            border: 1px solid rgba(28, 117, 200, 0.35);
+            backdrop-filter: blur(16px);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-navy:hover {
+            border-color: rgba(212, 175, 55, 0.7);
+            transform: translateY(-4px);
+            box-shadow: 0 22px 45px -12px rgba(28, 117, 200, 0.45);
+        }
+
+        .glass-gold {
+            background: linear-gradient(135deg, rgba(36, 28, 12, 0.86) 0%, rgba(8, 16, 30, 0.96) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            backdrop-filter: blur(16px);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-gold:hover {
+            border-color: rgba(246, 223, 144, 0.9);
+            transform: translateY(-4px);
+            box-shadow: 0 22px 45px -12px rgba(212, 175, 55, 0.45);
+        }
+
+        .glass-cyan {
+            background: linear-gradient(135deg, rgba(8, 36, 48, 0.84) 0%, rgba(4, 18, 26, 0.95) 100%);
+            border: 1px solid rgba(6, 182, 212, 0.35);
+            backdrop-filter: blur(16px);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-cyan:hover {
+            border-color: rgba(103, 232, 249, 0.85);
+            transform: translateY(-4px);
+            box-shadow: 0 22px 45px -12px rgba(6, 182, 212, 0.45);
+        }
+
+        /* Floating Elements */
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .animate-float-slow {
+            animation: float-slow 4.5s ease-in-out infinite;
+        }
+
+        .animate-float-delayed {
+            animation: float-slow 5s ease-in-out infinite 1.1s;
+        }
+
+        /* Navigation Link Indicator */
+        .nav-link {
+            position: relative;
+            transition: color 0.25s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #06B6D4, #D4AF37);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        .nav-link.active {
+            color: #F6DF90;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-kaaf-gold selection:text-kaaf-navy">
+
+    <!-- Ambient Glow Orbs -->
+    <div class="ambient-orb w-96 h-96 bg-kaaf-blueLight top-10 right-10"></div>
+    <div class="ambient-orb w-96 h-96 bg-kaaf-cyan bottom-20 left-12" style="animation-delay: -7s;"></div>
+    <div class="ambient-orb w-80 h-80 bg-kaaf-gold top-1/2 left-1/3" style="animation-delay: -13s; opacity: 0.16;"></div>
+
+    <!-- Fullscreen Interactive Canvas -->
+    <canvas id="interactive-bg-canvas"></canvas>
+
+    <!-- FLOATING KAAF GROUP LOGO BUTTON (BOTTOM LEFT) -->
+    <aside class="fixed bottom-6 left-6 z-50">
+        <a href="https://kaafmarketing.sa/" target="_blank" rel="noopener noreferrer" title="شركة كاف النمو الإبداعي – KAAF Group" class="block w-14 h-14 rounded-full overflow-hidden border-2 border-kaaf-gold/85 p-0.5 bg-black/90 animate-float-slow transition-transform duration-300 hover:scale-110 shadow-glow-gold backdrop-blur-md">
+            <img src="https://i.ibb.co/qLQcG9vr/Whats-App-Image-2026-08-26-at-11-29-58.jpg" alt="KAAF Group Logo" class="w-full h-full object-cover rounded-full">
+        </a>
+    </aside>
+
+    <!-- FLOATING WHATSAPP BUTTON (BOTTOM RIGHT) -->
+    <aside class="fixed bottom-6 right-6 z-50">
+        <a href="https://wa.me/966537553910" target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب" title="تواصل معنا مباشرة عبر واتساب (+966537553910)" class="w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center border-2 border-emerald-200/85 animate-float-delayed transition-transform duration-300 hover:scale-110 shadow-lg hover:shadow-emerald-500/50">
+            <i class="fa-brands fa-whatsapp text-3xl"></i>
+        </a>
+    </aside>
+
+    <!-- STICKY TOP NAVIGATION BAR -->
+    <header id="top-nav" class="sticky top-0 z-50 bg-kaaf-navyDeep/88 backdrop-blur-xl border-b border-kaaf-border/75 px-4 lg:px-8 py-3.5 transition-all">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+            <!-- Co-Branded Identity -->
+            <a href="#hero" class="flex items-center gap-2.5 group shrink-0">
+                <div class="w-11 h-11 rounded-2xl overflow-hidden border border-kaaf-gold/60 p-0.5 bg-black shrink-0 shadow-glow-gold transition-transform group-hover:scale-105">
+                    <img src="https://i.ibb.co/qLQcG9vr/Whats-App-Image-2026-08-26-at-11-29-58.jpg" alt="KAAF Group" class="w-full h-full object-cover rounded-xl">
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-base font-black text-white tracking-wide font-ibm">KAAF Group</span>
+                        <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-kaaf-gold/15 text-kaaf-goldLight text-[10px] font-extrabold border border-kaaf-gold/40">مربع الشطرنج</span>
+                    </div>
+                    <p class="text-[11px] text-gray-400 font-medium">شركة كاف النمو الإبداعي</p>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav id="desktop-nav" class="hidden xl:flex items-center gap-3 text-xs font-bold text-gray-300">
+                <a href="#hero" class="nav-link hover:text-white">الرئيسية</a>
+                <a href="#understanding" class="nav-link hover:text-white">مربع الشطرنج</a>
+                <a href="#why-influencers" class="nav-link hover:text-white">أهمية المؤثرين</a>
+                <a href="#selection" class="nav-link hover:text-white">اختيار المشاهير</a>
+                <a href="#product-gifting" class="nav-link hover:text-white">آلية الإهداء</a>
+                <a href="#content-strategy" class="nav-link hover:text-white">المحتوى</a>
+                <a href="#platforms" class="nav-link hover:text-white">المنصات</a>
+                <a href="#execution-plan" class="nav-link hover:text-white">خطة التنفيذ</a>
+                <a href="#measurement" class="nav-link hover:text-white">القياس</a>
+                <a href="#why-kaaf" class="nav-link hover:text-white">لماذا KAAF</a>
+                <a href="#commercial-offer" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-kaaf-gold via-amber-400 to-kaaf-goldLight text-kaaf-navy font-black hover:brightness-110 shadow-glow-gold transition">العرض</a>
+            </nav>
+
+            <!-- Mobile Menu Controls -->
+            <div class="flex xl:hidden items-center gap-2.5">
+                <a href="#commercial-offer" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-kaaf-gold to-kaaf-goldLight text-kaaf-navy text-xs font-black">
+                    العرض
+                </a>
+                <button id="mobile-menu-btn" aria-label="فتح القائمة" class="w-10 h-10 rounded-xl bg-kaaf-cardBg border border-kaaf-border text-white flex items-center justify-center hover:border-kaaf-gold transition">
+                    <i class="fa-solid fa-bars text-base"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-nav-drawer" class="hidden xl:hidden mt-3 pt-3 border-t border-kaaf-border/70 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-bold text-gray-200">
+            <a href="#hero" class="mobile-nav-item p-2.5 rounded-xl bg-kaaf-cardBg/85 hover:bg-kaaf-blue/40 text-center transition">الرئيسية</a>
+            <a href="#understanding" class="mobile-nav-item p-2.5 rounded-xl bg-kaaf-cardBg/85 hover:bg-kaaf-blue/40 text-center transition">مربع الشطرنج</a>
+            <a href="#why-influencers" class="mobile-nav-item p-2.5 rounded-xl bg-kaaf-cardBg/85 hover:bg-kaaf-blue/40 text-center transition">أهمية المؤثرين</a>
+            <a href="#selection" class="mobile-nav-item p-2.5 rounded-xl bg-kaaf-cardBg/85 hover:bg-kaaf-blue/40 text-center transition">اختيار المشاهير</a>
+            <a href="#product-gifting" class="mobile-nav-item p-2.5 rounded-xl bg-kaaf-cardBg/85 hover:bg-kaaf-blue/40 text-center transition">آلية الإهداء</a>
+            <a href="#content-strategy" class="mobile-nav-item p-2.5 rounded-xl bg-kaaf-cardBg/85 hover:bg-kaaf-blue/40 text-center transition">أفكار المحتوى</a>
+            <a href="#platforms" class="mobile-nav-item p-2.5 rounded-xl bg-kaaf-cardBg/85 hover:bg-kaaf-blue/40 text-center transition">المنصات</a>
+            <a href="#execution-plan" class="mobile-nav-item p-2.5 rounded-xl bg-kaaf-cardBg/85 hover:bg-kaaf-blue/40 text-center transition">خطة التنفيذ</a>
+            <a href="#measurement" class="mobile-nav-item p-2.5 rounded-xl bg-kaaf-cardBg/85 hover:bg-kaaf-blue/40 text-center transition">قياس الأداء</a>
+            <a href="#why-kaaf" class="mobile-nav-item p-2.5 rounded-xl bg-kaaf-cardBg/85 hover:bg-kaaf-blue/40 text-center transition">لماذا KAAF</a>
+            <a href="#commercial-offer" class="mobile-nav-item p-2.5 rounded-xl bg-kaaf-gold/20 border border-kaaf-gold/40 text-kaaf-goldLight text-center transition">العرض التجاري</a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTINUOUS PROPOSAL CONTAINER -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-24">
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 01 — HERO SECTION                                                 -->
+        <!-- ========================================================================= -->
+        <section id="hero" class="relative rounded-[32px] overflow-hidden p-8 sm:p-14 lg:p-20 bg-gradient-to-br from-kaaf-cardBg/95 via-kaaf-slate/95 to-kaaf-navyDeep/95 border border-kaaf-gold/45 shadow-web-card text-white backdrop-blur-xl chess-grid">
+            <div class="kaaf-gold-ribbon absolute top-0 left-0 right-0"></div>
+
+            <!-- Decorative Strategic Chess Pieces & Board Silhouette -->
+            <svg class="absolute bottom-2 left-4 w-80 h-64 text-kaaf-goldLight/10 pointer-events-none" viewBox="0 0 320 260" fill="none">
+                <!-- King Silhouette -->
+                <path d="M110 230 H170 L162 205 H118 L110 230 Z" stroke="currentColor" stroke-width="2"/>
+                <path d="M122 205 L128 115 H152 L158 205" stroke="currentColor" stroke-width="2"/>
+                <rect x="120" y="102" width="40" height="13" rx="4" stroke="currentColor" stroke-width="2"/>
+                <path d="M140 65 V95 M126 80 H154" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Knight Silhouette -->
+                <path d="M195 230 H250 L242 208 H203 L195 230 Z" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M206 208 C204 175, 212 150, 232 135 C222 128, 206 125, 200 112 C205 98, 224 90, 238 96 L246 86 L248 104 C256 120, 254 155, 240 208" stroke="currentColor" stroke-width="1.8"/>
+                <line x1="30" y1="230" x2="290" y2="230" stroke="currentColor" stroke-width="2"/>
+            </svg>
+
+            <div class="relative z-10 max-w-5xl mx-auto flex flex-col items-center text-center space-y-10">
+                <!-- Centered Hero Content -->
+                <div class="w-full flex flex-col items-center space-y-7">
+                    <!-- Presenter & Client Badges -->
+                    <div class="flex flex-wrap items-center justify-center gap-2.5">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-kaaf-gold/20 border border-kaaf-gold/50 text-kaaf-goldLight text-xs font-black">
+                            <i class="fa-solid fa-chess-knight text-kaaf-gold"></i>
+                            <span>مربع الشطرنج – Chess Square</span>
+                        </span>
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-kaaf-blue/40 border border-kaaf-blueLight/50 text-kaaf-cyanLight text-xs font-bold">
+                            <span>مقدم من: شركة كاف النمو الإبداعي – KAAF Group</span>
+                        </span>
+                    </div>
+
+                    <!-- Headline & Subtitle -->
+                    <div class="space-y-4 max-w-4xl mx-auto">
+                        <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-black text-white leading-[1.18] tracking-tight">
+                            خلّوا الشطرنج يوصل لجمهور أكبر.. <br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-l from-kaaf-goldLight via-kaaf-gold to-kaaf-cyanLight">
+                                مع صناع المحتوى المناسبين
+                            </span>
+                        </h1>
+                        <p class="text-base sm:text-lg font-medium text-slate-200 leading-relaxed max-w-3xl mx-auto">
+                            نساعد متجر مربع الشطرنج على تعزيز حضوره الرقمي والوصول إلى جماهير جديدة من خلال التعاون مع مشاهير وصناع محتوى يقدمون تجربة حقيقية لمنتجات المتجر، ويحولون اهتمام متابعيهم إلى رغبة في اكتشاف عالم الشطرنج ومنتجاته.
+                        </p>
+                    </div>
+
+                    <!-- Highlight Banner & Four Campaign Pillars -->
+                    <div class="w-full max-w-4xl mx-auto space-y-4">
+                        <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-gradient-to-l from-kaaf-gold/25 via-black/80 to-kaaf-blueDeep border border-kaaf-gold/60 text-kaaf-goldLight text-xs sm:text-sm font-black font-ibm tracking-wider shadow-glow-gold">
+                            <i class="fa-solid fa-chess-queen text-kaaf-gold"></i>
+                            <span>INFLUENCER MARKETING CAMPAIGN</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                            <div class="p-4 rounded-2xl bg-black/55 border border-kaaf-gold/40 space-y-1">
+                                <i class="fa-solid fa-gift text-kaaf-gold text-lg"></i>
+                                <div class="text-xs font-black text-white font-ibm">Product Gifting</div>
+                                <div class="text-[11px] text-gray-300">إهداء المنتجات للتجربة</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-black/55 border border-kaaf-cyan/40 space-y-1">
+                                <i class="fa-solid fa-users-viewfinder text-kaaf-cyanLight text-lg"></i>
+                                <div class="text-xs font-black text-white font-ibm">Influencer Selection</div>
+                                <div class="text-[11px] text-gray-300">انتقاء صناع المحتوى</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-black/55 border border-kaaf-purple/40 space-y-1">
+                                <i class="fa-solid fa-clapperboard text-kaaf-purpleLight text-lg"></i>
+                                <div class="text-xs font-black text-white font-ibm">Creative Content</div>
+                                <div class="text-[11px] text-gray-300">محتوى إبداعي وتحديات</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-black/55 border border-emerald-500/40 space-y-1">
+                                <i class="fa-solid fa-bullhorn text-emerald-300 text-lg"></i>
+                                <div class="text-xs font-black text-white font-ibm">Brand Awareness</div>
+                                <div class="text-[11px] text-gray-300">انتشار أوسع للمتجر</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Button -->
+                    <div class="pt-1 flex flex-wrap items-center justify-center gap-4">
+                        <a href="#understanding" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-gradient-to-r from-kaaf-gold via-amber-400 to-kaaf-goldLight text-kaaf-navy font-black text-xs sm:text-sm hover:brightness-110 shadow-glow-gold transition">
+                            <span>استعراض استراتيجية الحملة</span>
+                            <i class="fa-solid fa-arrow-down text-xs"></i>
+                        </a>
+                        <a href="https://chess-square.com/ar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-kaaf-blue/40 border border-kaaf-cyanLight/45 text-white font-bold text-xs sm:text-sm hover:border-kaaf-gold transition font-ibm">
+                            <span>chess-square.com/ar</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-kaaf-cyanLight"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Centered Visual Card: Chess Square Identity & Product Presentation Showcase -->
+                <div class="w-full flex justify-center">
+                    <div class="w-full max-w-xl rounded-3xl bg-kaaf-navyDeep/92 border border-kaaf-gold/50 p-7 sm:p-8 shadow-2xl backdrop-blur-md space-y-6 text-center">
+                        <div class="flex flex-col items-center justify-center gap-2 border-b border-white/10 pb-4">
+                            <span class="px-2.5 py-0.5 rounded-full bg-kaaf-cyan/20 text-kaaf-cyanLight text-[10px] font-bold border border-kaaf-cyan/35 font-ibm">CHESS SQUARE • SAUDI MARKET</span>
+                            <span class="text-xs font-black text-kaaf-goldLight">حملة تسويقية قائمة على تجربة المنتجات مع المؤثرين</span>
+                        </div>
+
+                        <!-- Elegant Chess Identity Composition -->
+                        <div class="animate-float-slow">
+                            <div class="rounded-2xl bg-gradient-to-br from-kaaf-cardBg via-kaaf-slate to-black p-6 flex flex-col items-center justify-center shadow-inner border-2 border-kaaf-gold/50 space-y-3">
+                                <div class="flex items-center justify-center gap-3 text-kaaf-gold">
+                                    <i class="fa-solid fa-chess-rook text-2xl opacity-75"></i>
+                                    <div class="w-16 h-16 rounded-2xl bg-kaaf-gold/20 border border-kaaf-gold flex items-center justify-center text-3xl text-kaaf-goldLight shadow-glow-gold">
+                                        <i class="fa-solid fa-chess-knight"></i>
+                                    </div>
+                                    <i class="fa-solid fa-chess-queen text-2xl opacity-75"></i>
+                                </div>
+                                <div class="space-y-0.5">
+                                    <div class="text-xl sm:text-2xl font-black text-white">مربع الشطرنج</div>
+                                    <div class="text-xs font-ibm font-bold text-kaaf-goldLight tracking-widest uppercase">CHESS SQUARE</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Visual Chess Board & Product Presentation Preview -->
+                        <div class="grid grid-cols-3 gap-2.5 text-center text-[11px] font-bold">
+                            <div class="p-3 rounded-xl bg-black/55 border border-kaaf-gold/35 text-kaaf-goldLight">
+                                <i class="fa-solid fa-chess-board block mb-1 text-kaaf-gold text-sm"></i>
+                                <span>مجموعات وقطع شطرنج</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-black/55 border border-kaaf-cyan/35 text-kaaf-cyanLight">
+                                <i class="fa-solid fa-stopwatch block mb-1 text-kaaf-cyanLight text-sm"></i>
+                                <span>ساعات وملحقات</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-black/55 border border-kaaf-purple/35 text-kaaf-purpleLight">
+                                <i class="fa-solid fa-book-open-reader block mb-1 text-kaaf-purpleLight text-sm"></i>
+                                <span>منتجات رقمية وتدريب</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 02 — UNDERSTANDING CHESS SQUARE                                   -->
+        <!-- ========================================================================= -->
+        <section id="understanding" class="reveal-section space-y-8">
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-gold/20 text-kaaf-goldLight font-black text-xs border border-kaaf-gold/45">02</span>
+                    <span class="text-xs font-bold text-kaaf-cyanLight font-ibm uppercase tracking-wider">UNDERSTANDING CHESS SQUARE</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">نفهم عالم مربع الشطرنج.. ونبني له حضورًا يستحقه</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Store Overview & Product Categories (6 Cols) -->
+                <div class="lg:col-span-6 glass-navy rounded-3xl p-7 sm:p-9 space-y-5 shadow-web-card flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="inline-flex items-center gap-2 text-kaaf-goldLight font-black text-sm">
+                                <i class="fa-solid fa-chess-king text-kaaf-gold"></i>
+                                <span>متجر متخصص في منتجات الشطرنج والتجارب التعليمية</span>
+                            </div>
+                            <a href="https://chess-square.com/ar" target="_blank" rel="noopener noreferrer" class="text-xs font-ibm font-bold text-kaaf-cyanLight hover:underline flex items-center gap-1">
+                                <span>chess-square.com/ar</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-200 leading-relaxed font-medium">
+                            يقدم متجر <strong class="text-white">مربع الشطرنج (Chess Square)</strong> تجربة متكاملة لعشاق الشطرنج والمهتمين بتعلمه، من خلال تشكيلة متنوعة تجمع بين الأدوات الاحترافية والمحتوى التعليمي والرقمي:
+                        </p>
+
+                        <!-- 6 Store Categories -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+                            <div class="p-3 rounded-xl bg-black/50 border border-kaaf-gold/30 flex items-center gap-2.5">
+                                <i class="fa-solid fa-chess-board text-kaaf-gold"></i>
+                                <span class="font-bold text-white">1. مجموعات الشطرنج <span class="text-[11px] text-gray-400 font-ibm">(Chess Sets)</span></span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-black/50 border border-kaaf-gold/30 flex items-center gap-2.5">
+                                <i class="fa-solid fa-chess-knight text-kaaf-gold"></i>
+                                <span class="font-bold text-white">2. قطع الشطرنج <span class="text-[11px] text-gray-400 font-ibm">(Chess Pieces)</span></span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-black/50 border border-kaaf-cyan/30 flex items-center gap-2.5">
+                                <i class="fa-solid fa-stopwatch text-kaaf-cyanLight"></i>
+                                <span class="font-bold text-white">3. ساعات الشطرنج <span class="text-[11px] text-gray-400 font-ibm">(Chess Clocks)</span></span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-black/50 border border-kaaf-cyan/30 flex items-center gap-2.5">
+                                <i class="fa-solid fa-laptop-code text-kaaf-cyanLight"></i>
+                                <span class="font-bold text-white">4. المنتجات الرقمية <span class="text-[11px] text-gray-400 font-ibm">(Digital Products)</span></span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-black/50 border border-kaaf-purple/30 flex items-center gap-2.5">
+                                <i class="fa-solid fa-book-open text-kaaf-purpleLight"></i>
+                                <span class="font-bold text-white">5. الكتب الإلكترونية والتدريب</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-black/50 border border-emerald-500/30 flex items-center gap-2.5">
+                                <i class="fa-solid fa-tags text-emerald-300"></i>
+                                <span class="font-bold text-white">6. منتجات وعروض أخرى للشطرنج</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expanding Beyond Pro Players to New Audiences (6 Cols) -->
+                <div class="lg:col-span-6 glass-gold rounded-3xl p-7 sm:p-9 space-y-5 shadow-web-card flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-kaaf-gold/30 pb-3.5">
+                            <h3 class="text-lg font-black text-white flex items-center gap-2.5">
+                                <i class="fa-solid fa-users text-kaaf-gold"></i>
+                                <span>شرائح الجمهور الواسعة القابلة للاستهداف</span>
+                            </h3>
+                            <span class="text-xs text-kaaf-goldLight font-bold">آفاق نمو جديدة</span>
+                        </div>
+
+                        <p class="text-xs sm:text-sm text-gray-200 leading-relaxed">
+                            لا تقتصر فرصة <strong class="text-white">مربع الشطرنج</strong> على لاعبي الشطرنج المحترفين فحسب، بل تمتد لتشمل شرائح متنوعة يمكن للتسويق عبر المؤثرين تعريفها بالمتجر لأول مرة:
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <span class="px-3 py-1.5 rounded-xl bg-black/55 border border-kaaf-gold/30 text-white font-bold">عشاق الشطرنج والهواة</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-black/55 border border-kaaf-cyan/30 text-white font-bold">المبتدئون الراغبون في تعلم الشطرنج</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-black/55 border border-kaaf-purple/30 text-white font-bold">المهتمون بالألعاب الذهنية والاستراتيجية</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-black/55 border border-emerald-500/30 text-white font-bold">العائلات الباحثة عن ترفيه تعليمي</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-black/55 border border-kaaf-blueLight/30 text-white font-bold">الطلاب والشباب</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-black/55 border border-kaaf-gold/30 text-white font-bold">الباحثون عن هدايا مميزة وهوايات فريدة</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-black/55 border border-kaaf-cyan/30 text-white font-bold">متابعو محتوى الألعاب والتحديات والمهارات الذهنية</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-kaaf-gold/15 border border-kaaf-gold/45 flex items-start gap-3">
+                        <i class="fa-solid fa-sparkles text-kaaf-gold text-base mt-0.5 shrink-0"></i>
+                        <p class="text-xs sm:text-sm text-gray-100 leading-relaxed">
+                            يساعد التسويق عبر المؤثرين على تقديم متجر <strong class="text-kaaf-goldLight">مربع الشطرنج</strong> لجماهير جديدة ربما لم تفكر سابقًا في اقتناء منتجات الشطرنج، من خلال إلهامهم بتجربة واقعية وممتعة.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 03 — WHY INFLUENCER MARKETING?                                    -->
+        <!-- ========================================================================= -->
+        <section id="why-influencers" class="reveal-section space-y-8">
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-cyan/30 text-kaaf-cyanLight font-black text-xs border border-kaaf-cyan/50">03</span>
+                    <span class="text-xs font-bold text-kaaf-cyanLight font-ibm uppercase tracking-wider">WHY INFLUENCER MARKETING?</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">لأن تجربة المنتج أمام الجمهور أقوى من مجرد الإعلان عنه</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 01 -->
+                <div class="glass-navy rounded-3xl p-6 sm:p-7 space-y-3 border-t-4 border-t-kaaf-cyanLight shadow-web-card">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-ibm font-black text-kaaf-cyanLight">01 • BRAND AWARENESS</span>
+                        <i class="fa-solid fa-bullhorn text-kaaf-cyanLight text-lg"></i>
+                    </div>
+                    <h3 class="text-lg font-black text-white">بناء الوعي بالعلامة التجارية</h3>
+                    <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                        التعريف بمتجر مربع الشطرنج أمام جماهير جديدة من خلال شخصيات يتابعها الجمهور ويهتم بمحتواها.
+                    </p>
+                </div>
+
+                <!-- 02 -->
+                <div class="glass-gold rounded-3xl p-6 sm:p-7 space-y-3 border-t-4 border-t-kaaf-gold shadow-web-card">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-ibm font-black text-kaaf-goldLight">02 • REAL PRODUCT EXPERIENCE</span>
+                        <i class="fa-solid fa-gift text-kaaf-gold text-lg"></i>
+                    </div>
+                    <h3 class="text-lg font-black text-white">تجربة حقيقية للمنتج</h3>
+                    <p class="text-xs sm:text-sm text-gray-200 leading-relaxed">
+                        بدلًا من الاكتفاء بعرض صور المنتجات، يحصل صانع المحتوى على منتج من المتجر ويقدمه للجمهور من خلال تجربة فعلية ومحتوى إبداعي.
+                    </p>
+                </div>
+
+                <!-- 03 -->
+                <div class="glass-cyan rounded-3xl p-6 sm:p-7 space-y-3 border-t-4 border-t-kaaf-blueLight shadow-web-card">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-ibm font-black text-kaaf-cyanLight">03 • NEW CUSTOMER SEGMENTS</span>
+                        <i class="fa-solid fa-users-rays text-kaaf-cyanLight text-lg"></i>
+                    </div>
+                    <h3 class="text-lg font-black text-white">الوصول إلى شرائح جديدة</h3>
+                    <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                        الوصول إلى شرائح مختلفة من الجمهور من خلال اختيار مشاهير وصناع محتوى تتناسب طبيعة محتواهم مع عالم الشطرنج والألعاب والهوايات والهدايا.
+                    </p>
+                </div>
+
+                <!-- 04 -->
+                <div class="glass-navy rounded-3xl p-6 sm:p-7 space-y-3 border-t-4 border-t-emerald-400 shadow-web-card">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-ibm font-black text-emerald-300">04 • PURCHASE INTEREST</span>
+                        <i class="fa-solid fa-cart-plus text-emerald-300 text-lg"></i>
+                    </div>
+                    <h3 class="text-lg font-black text-white">تعزيز الرغبة في الاكتشاف والشراء</h3>
+                    <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                        تقديم المنتجات بطريقة جذابة تساعد الجمهور على فهم استخدامها ومميزاتها واكتشاف خيارات المتجر.
+                    </p>
+                </div>
+
+                <!-- 05 (Spans 2 cols on lg) -->
+                <div class="lg:col-span-2 glass-navy rounded-3xl p-6 sm:p-7 space-y-3 border-t-4 border-t-kaaf-purpleLight shadow-web-card flex flex-col justify-center">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-ibm font-black text-kaaf-purpleLight">05 • REUSABLE CREATIVE CONTENT</span>
+                        <i class="fa-solid fa-photo-film text-kaaf-purpleLight text-lg"></i>
+                    </div>
+                    <h3 class="text-lg font-black text-white">إنتاج محتوى مرئي قابل لإعادة الاستخدام</h3>
+                    <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                        إنتاج محتوى مرئي يمكن أن يساهم في إثراء حضور العلامة التجارية على منصات التواصل الاجتماعي، مع إمكانية إعادة استخدامه إعلانيًا بعد الحصول على الموافقات اللازمة.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 04 — INFLUENCER SELECTION STRATEGY                                -->
+        <!-- ========================================================================= -->
+        <section id="selection" class="reveal-section space-y-8">
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-gold/25 text-kaaf-goldLight font-black text-xs border border-kaaf-gold/50">04</span>
+                    <span class="text-xs font-bold text-kaaf-goldLight font-ibm uppercase tracking-wider">INFLUENCER SELECTION STRATEGY</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">المشهور المناسب.. هو الذي يمتلك الجمهور المناسب</h2>
+                <p class="text-xs sm:text-sm text-gray-300 max-w-3xl leading-relaxed">
+                    لا يعتمد اختيار صناع المحتوى على عدد المتابعين فقط، بل نخضع كل حساب لمعايير تقييم دقيقة تضمن توافقه مع هوية <strong class="text-white">مربع الشطرنج</strong>.
+                </p>
+            </div>
+
+            <!-- 8 Evaluation Criteria -->
+            <div class="glass-navy rounded-3xl p-6 sm:p-8 shadow-web-card space-y-4">
+                <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-kaaf-gold"></i>
+                    <span>معايير تقييم واختيار صناع المحتوى</span>
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm text-gray-200">
+                    <div class="p-3.5 rounded-2xl bg-black/50 border border-white/10 flex items-center gap-2.5"><i class="fa-solid fa-check text-kaaf-gold"></i><span>التركيبة الديموغرافية للجمهور</span></div>
+                    <div class="p-3.5 rounded-2xl bg-black/50 border border-white/10 flex items-center gap-2.5"><i class="fa-solid fa-check text-kaaf-gold"></i><span>اهتمامات المتابعين</span></div>
+                    <div class="p-3.5 rounded-2xl bg-black/50 border border-white/10 flex items-center gap-2.5"><i class="fa-solid fa-check text-kaaf-gold"></i><span>جودة التفاعل الحقيقي</span></div>
+                    <div class="p-3.5 rounded-2xl bg-black/50 border border-white/10 flex items-center gap-2.5"><i class="fa-solid fa-check text-kaaf-gold"></i><span>أسلوب تقديم المحتوى</span></div>
+                    <div class="p-3.5 rounded-2xl bg-black/50 border border-white/10 flex items-center gap-2.5"><i class="fa-solid fa-check text-kaaf-gold"></i><span>المحتوى الإعلاني السابق</span></div>
+                    <div class="p-3.5 rounded-2xl bg-black/50 border border-white/10 flex items-center gap-2.5"><i class="fa-solid fa-check text-kaaf-gold"></i><span>ملاءمة الهوية للعلامة التجارية</span></div>
+                    <div class="p-3.5 rounded-2xl bg-black/50 border border-white/10 flex items-center gap-2.5"><i class="fa-solid fa-check text-kaaf-gold"></i><span>الارتباط بمنتجات Chess Square</span></div>
+                    <div class="p-3.5 rounded-2xl bg-black/50 border border-kaaf-gold/40 flex items-center gap-2.5 text-kaaf-goldLight font-bold"><i class="fa-solid fa-location-dot text-kaaf-gold"></i><span>التوزيع الجغرافي (أولوية للسوق السعودي)</span></div>
+                </div>
+            </div>
+
+            <!-- 5 Suggested Influencer Categories -->
+            <div class="space-y-4">
+                <h3 class="text-lg sm:text-xl font-black text-white">فئات صناع المحتوى المقترحة للحملة</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- 01 -->
+                    <div class="glass-cyan rounded-3xl p-6 space-y-3 border-r-4 border-r-kaaf-cyanLight">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-ibm font-black text-kaaf-cyanLight">01 • LIFESTYLE &amp; ENTERTAINMENT</span>
+                            <i class="fa-solid fa-mug-hot text-kaaf-cyanLight text-lg"></i>
+                        </div>
+                        <h4 class="text-base font-black text-white">صناع محتوى الحياة اليومية والترفيه</h4>
+                        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                            يمكن تقديم الشطرنج باعتباره نشاطًا ممتعًا وتجربة جديدة تستحق المشاركة مع الجمهور في حياتهم اليومية.
+                        </p>
+                    </div>
+
+                    <!-- 02 -->
+                    <div class="glass-gold rounded-3xl p-6 space-y-3 border-r-4 border-r-kaaf-gold">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-ibm font-black text-kaaf-goldLight">02 • GAMING &amp; CHALLENGES</span>
+                            <i class="fa-solid fa-gamepad text-kaaf-gold text-lg"></i>
+                        </div>
+                        <h4 class="text-base font-black text-white">صناع محتوى الألعاب والتحديات</h4>
+                        <p class="text-xs sm:text-sm text-gray-200 leading-relaxed">
+                            يمكن تقديم تجربة تحدي شطرنج أو منافسة بين الأصدقاء بطريقة تفاعلية وجذابة تحفز المتابعين.
+                        </p>
+                    </div>
+
+                    <!-- 03 -->
+                    <div class="glass-navy rounded-3xl p-6 space-y-3 border-r-4 border-r-kaaf-purpleLight">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-ibm font-black text-kaaf-purpleLight">03 • EDUCATIONAL &amp; INTELLECTUAL</span>
+                            <i class="fa-solid fa-brain text-kaaf-purpleLight text-lg"></i>
+                        </div>
+                        <h4 class="text-base font-black text-white">صناع المحتوى التعليمي والثقافي</h4>
+                        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                            يتناسب محتوى الشطرنج مع جمهور يهتم بالتفكير الاستراتيجي والتعلم وتنمية المهارات الذهنية.
+                        </p>
+                    </div>
+
+                    <!-- 04 -->
+                    <div class="glass-navy rounded-3xl p-6 space-y-3 border-r-4 border-r-emerald-400">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-ibm font-black text-emerald-300">04 • FAMILY &amp; SOCIAL</span>
+                            <i class="fa-solid fa-people-roof text-emerald-300 text-lg"></i>
+                        </div>
+                        <h4 class="text-base font-black text-white">صناع المحتوى العائلي والاجتماعي</h4>
+                        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                            إظهار الشطرنج كنشاط راقٍ يمكن مشاركته بين أفراد العائلة والأصدقاء في الجلسات الاجتماعية.
+                        </p>
+                    </div>
+
+                    <!-- 05 (Spans 2 cols on lg) -->
+                    <div class="lg:col-span-2 glass-gold rounded-3xl p-6 space-y-3 border-r-4 border-r-kaaf-gold flex flex-col justify-center">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-ibm font-black text-kaaf-goldLight">05 • GIFT &amp; PRODUCT REVIEWS</span>
+                            <i class="fa-solid fa-box-open text-kaaf-gold text-lg"></i>
+                        </div>
+                        <h4 class="text-base font-black text-white">صناع محتوى مراجعات المنتجات والهدايا</h4>
+                        <p class="text-xs sm:text-sm text-gray-200 leading-relaxed">
+                            تقديم منتجات Chess Square كخيارات مميزة للهدايا والاهتمامات الشخصية مع استعراض جودة التصميم والتفاصيل.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Important Note -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-black/60 border border-kaaf-cyan/35 flex items-start gap-3 text-xs sm:text-sm text-gray-200">
+                <i class="fa-solid fa-circle-info text-kaaf-cyanLight text-base mt-0.5 shrink-0"></i>
+                <span>
+                    <strong class="text-kaaf-cyanLight">ملاحظة مهمة:</strong> هذه فئات مقترحة لصناع المحتوى وليست قائمة مشاركين مؤكدين؛ ويعتمد الاختيار النهائي على التوفر، ومدى الملاءمة، واعتماد إدارة مربع الشطرنج.
+                </span>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 05 — PRODUCT GIFTING CAMPAIGN                                     -->
+        <!-- ========================================================================= -->
+        <section id="product-gifting" class="reveal-section space-y-8">
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-gold/25 text-kaaf-goldLight font-black text-xs border border-kaaf-gold/50">05</span>
+                    <span class="text-xs font-bold text-kaaf-goldLight font-ibm uppercase tracking-wider">PRODUCT GIFTING CAMPAIGN MECHANISM</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">هدية من مربع الشطرنج.. وتجربة حقيقية تصل للجمهور</h2>
+                <p class="text-sm sm:text-base text-gray-200 max-w-4xl leading-relaxed">
+                    بدلًا من تقديم إعلان تقليدي فقط، يتم إرسال منتج مختار من متجر <strong class="text-kaaf-goldLight">مربع الشطرنج</strong> إلى المشهور كهدية، ليقوم بتجربته وتقديمه من خلال محتوى إعلاني إبداعي يناسب طبيعة حسابه وجمهوره.
+                </p>
+            </div>
+
+            <!-- 6-Step Animated Gifting Timeline -->
+            <div class="glass-gold rounded-[32px] p-6 sm:p-10 shadow-web-card space-y-6">
+                <div class="text-xs font-black text-kaaf-goldLight flex items-center justify-between border-b border-kaaf-gold/30 pb-3.5">
+                    <span>آلية تنفيذ حملة إهداء المنتجات (How It Works)</span>
+                    <span class="font-ibm text-[11px]">6 STRUCTURED STEPS</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Step 01 -->
+                    <div class="p-5 rounded-2xl bg-black/55 border border-kaaf-cyan/35 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-0.5 rounded-full bg-kaaf-cyan/20 text-kaaf-cyanLight font-ibm text-[11px] font-black">STEP 01</span>
+                            <i class="fa-solid fa-chess-pawn text-kaaf-cyanLight"></i>
+                        </div>
+                        <h3 class="text-base font-black text-white">اختيار المنتج</h3>
+                        <p class="text-xs text-gray-300 leading-relaxed">اختيار المنتج المناسب لكل مشهور وفقًا لطبيعة محتواه والجمهور الذي يستهدفه.</p>
+                    </div>
+
+                    <!-- Step 02 -->
+                    <div class="p-5 rounded-2xl bg-black/55 border border-kaaf-blueLight/35 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-0.5 rounded-full bg-kaaf-blue/40 text-kaaf-cyanLight font-ibm text-[11px] font-black">STEP 02</span>
+                            <i class="fa-solid fa-handshake text-kaaf-cyanLight"></i>
+                        </div>
+                        <h3 class="text-base font-black text-white">التنسيق مع المشهور</h3>
+                        <p class="text-xs text-gray-300 leading-relaxed">التواصل مع المشهور وتنسيق تفاصيل التعاون وآلية تقديم المنتج والمحتوى المطلوب.</p>
+                    </div>
+
+                    <!-- Step 03 -->
+                    <div class="p-5 rounded-2xl bg-kaaf-gold/15 border border-kaaf-gold space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-0.5 rounded-full bg-kaaf-gold text-kaaf-navy font-ibm text-[11px] font-black">STEP 03</span>
+                            <i class="fa-solid fa-gift text-kaaf-gold"></i>
+                        </div>
+                        <h3 class="text-base font-black text-white">إرسال المنتج كهدية</h3>
+                        <p class="text-xs text-gray-200 leading-relaxed">إرسال المنتج المختار كهدية للمشهور ليتمكن من تجربته وتجهيز المحتوى الإعلاني.</p>
+                    </div>
+
+                    <!-- Step 04 -->
+                    <div class="p-5 rounded-2xl bg-black/55 border border-kaaf-purple/35 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-0.5 rounded-full bg-kaaf-purple/25 text-kaaf-purpleLight font-ibm text-[11px] font-black">STEP 04</span>
+                            <i class="fa-solid fa-video text-kaaf-purpleLight"></i>
+                        </div>
+                        <h3 class="text-base font-black text-white">إعداد المحتوى</h3>
+                        <p class="text-xs text-gray-300 leading-relaxed">يقوم المشهور بإعداد محتوى إعلاني يعرض فيه المنتج بطريقة طبيعية وإبداعية تتناسب مع أسلوبه.</p>
+                    </div>
+
+                    <!-- Step 05 -->
+                    <div class="p-5 rounded-2xl bg-black/55 border border-emerald-500/35 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-ibm text-[11px] font-black">STEP 05</span>
+                            <i class="fa-solid fa-share-nodes text-emerald-300"></i>
+                        </div>
+                        <h3 class="text-base font-black text-white">نشر المحتوى</h3>
+                        <p class="text-xs text-gray-300 leading-relaxed">نشر المحتوى على المنصة أو المنصات المتفق عليها وفق جدول الحملة.</p>
+                    </div>
+
+                    <!-- Step 06 -->
+                    <div class="p-5 rounded-2xl bg-black/55 border border-kaaf-cyan/35 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-0.5 rounded-full bg-kaaf-cyan/20 text-kaaf-cyanLight font-ibm text-[11px] font-black">STEP 06</span>
+                            <i class="fa-solid fa-chart-line text-kaaf-cyanLight"></i>
+                        </div>
+                        <h3 class="text-base font-black text-white">متابعة الحملة</h3>
+                        <p class="text-xs text-gray-300 leading-relaxed">متابعة المنشورات وروابطها وتوثيق المحتوى المنشور ونتائج الحملة المتاحة.</p>
+                    </div>
+                </div>
+
+                <!-- Commercial Clarification -->
+                <div class="p-4 rounded-2xl bg-black/65 border border-kaaf-gold/45 flex items-start gap-3 text-xs sm:text-sm text-gray-100">
+                    <i class="fa-solid fa-shield-check text-kaaf-gold text-base mt-0.5 shrink-0"></i>
+                    <span>
+                        <strong class="text-kaaf-goldLight">توضيح تنظيمي:</strong> يُقدَّم المنتج المُهدى كجزء من التعاون الترويجي المتفق عليه، ويتم تنسيق واعتماد نوع المنتج المحدد، وصيغة المحتوى، ومنصة النشر، وموعد النشر قبل تفعيل الحملة.
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 06 — CREATIVE CONTENT STRATEGY                                    -->
+        <!-- ========================================================================= -->
+        <section id="content-strategy" class="reveal-section space-y-8">
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-purple/30 text-kaaf-purpleLight font-black text-xs border border-kaaf-purple/50">06</span>
+                    <span class="text-xs font-bold text-kaaf-purpleLight font-ibm uppercase tracking-wider">CREATIVE CONTENT STRATEGY</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">مش مجرد عرض للمنتج.. محتوى يخلي الجمهور يكتشف تجربة الشطرنج</h2>
+                <p class="text-xs sm:text-sm text-gray-300 max-w-3xl leading-relaxed">
+                    نكيّف الفكرة الإعلانية مع أسلوب كل صانع محتوى وطبيعة جمهوره بدلًا من استخدام نص موحد جامد للجميع.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Idea 01 -->
+                <div class="glass-navy rounded-3xl p-6 space-y-3 border-t-4 border-t-kaaf-gold">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-ibm font-black text-kaaf-goldLight">CONTENT IDEA 01 • UNBOXING</span>
+                        <i class="fa-solid fa-box-open text-kaaf-gold text-lg"></i>
+                    </div>
+                    <h3 class="text-base font-black text-white">تجربة فتح الصندوق (Unboxing)</h3>
+                    <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">فتح صندوق المنتج واستعراض محتوياته وتصميمه وتفاصيله الدقيقة أمام المتابعين.</p>
+                </div>
+
+                <!-- Idea 02 -->
+                <div class="glass-navy rounded-3xl p-6 space-y-3 border-t-4 border-t-kaaf-cyanLight">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-ibm font-black text-kaaf-cyanLight">CONTENT IDEA 02 • FIRST EXPERIENCE</span>
+                        <i class="fa-solid fa-chess-pawn text-kaaf-cyanLight text-lg"></i>
+                    </div>
+                    <h3 class="text-base font-black text-white">تجربة الشطرنج الأولى</h3>
+                    <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">تجربة الشطرنج لأول مرة، أو مشاركة تجربة شخصية واقعية مع أحد منتجات المتجر.</p>
+                </div>
+
+                <!-- Idea 03 -->
+                <div class="glass-gold rounded-3xl p-6 space-y-3 border-t-4 border-t-kaaf-gold">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-ibm font-black text-kaaf-goldLight">CONTENT IDEA 03 • CHESS CHALLENGE</span>
+                        <i class="fa-solid fa-trophy text-kaaf-gold text-lg"></i>
+                    </div>
+                    <h3 class="text-base font-black text-white">تحدي الشطرنج</h3>
+                    <p class="text-xs sm:text-sm text-gray-200 leading-relaxed">تحدي شطرنج ممتع بين المشهور وأحد أصدقائه أو أفراد عائلته لإبراز روح المنافسة.</p>
+                </div>
+
+                <!-- Idea 04 -->
+                <div class="glass-navy rounded-3xl p-6 space-y-3 border-t-4 border-t-kaaf-blueLight">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-ibm font-black text-kaaf-cyanLight">CONTENT IDEA 04 • PRODUCT SHOWCASE</span>
+                        <i class="fa-solid fa-chess-queen text-kaaf-cyanLight text-lg"></i>
+                    </div>
+                    <h3 class="text-base font-black text-white">استعراض تفاصيل المنتج</h3>
+                    <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">عرض تفاصيل مجموعة الشطرنج أو القطع أو الساعة وإبراز شكلها وطريقة استخدامها.</p>
+                </div>
+
+                <!-- Idea 05 -->
+                <div class="glass-navy rounded-3xl p-6 space-y-3 border-t-4 border-t-kaaf-purpleLight">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-ibm font-black text-kaaf-purpleLight">CONTENT IDEA 05 • CHESS AS A GIFT</span>
+                        <i class="fa-solid fa-gift text-kaaf-purpleLight text-lg"></i>
+                    </div>
+                    <h3 class="text-base font-black text-white">الشطرنج كهدية مميزة</h3>
+                    <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">تقديم منتجات الشطرنج كفكرة هدية راقية ومميزة لمحبي الألعاب الذهنية والهوايات.</p>
+                </div>
+
+                <!-- Idea 06 -->
+                <div class="glass-navy rounded-3xl p-6 space-y-3 border-t-4 border-t-emerald-400">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-ibm font-black text-emerald-300">CONTENT IDEA 06 • EDUTAINMENT</span>
+                        <i class="fa-solid fa-lightbulb text-emerald-300 text-lg"></i>
+                    </div>
+                    <h3 class="text-base font-black text-white">محتوى تعليمي ترفيهي</h3>
+                    <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">تقديم محتوى بسيط يجمع بين الترفيه والتعريف بالشطرنج وفوائده وطريقة البدء فيه.</p>
+                </div>
+            </div>
+
+            <p class="text-xs text-gray-400">
+                * هذه أفكار ومفاهيم إبداعية مقترحة وليست التزامات إلزامية لكل مشهور؛ وتُحدد الصيغة النهائية وفق أسلوب صانع المحتوى ومتطلبات الحملة المعتمدة.
+            </p>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 07 — PLATFORM STRATEGY                                            -->
+        <!-- ========================================================================= -->
+        <section id="platforms" class="reveal-section space-y-8">
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-blue/35 text-kaaf-cyanLight font-black text-xs border border-kaaf-blueLight/50">07</span>
+                    <span class="text-xs font-bold text-kaaf-cyanLight font-ibm uppercase tracking-wider">SOCIAL MEDIA PLATFORM STRATEGY</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">التواجد على المنصة التي يقضي عليها جمهورك وقته</h2>
+                <p class="text-xs sm:text-sm text-gray-300">يتم اختيار المنصة المناسبة لكل صانع محتوى بناءً على قوة تفاعل جمهوره وطبيعة التعاون المتفق عليه.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Instagram -->
+                <div class="glass-navy rounded-3xl p-6 space-y-4 border-t-4 border-t-pink-400">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                        <h3 class="text-lg font-black text-white font-ibm">Instagram</h3>
+                        <i class="fa-brands fa-instagram text-2xl text-pink-400"></i>
+                    </div>
+                    <ul class="space-y-2 text-xs sm:text-sm text-gray-200">
+                        <li>• مقاطع Reels لاكتشاف المنتجات بصريًا.</li>
+                        <li>• قصص Stories للتوصيات المباشرة.</li>
+                        <li>• استعراض جمالية وتفاصيل المنتجات.</li>
+                        <li>• تجارب فتح الصندوق (Unboxing).</li>
+                    </ul>
+                </div>
+
+                <!-- TikTok -->
+                <div class="glass-cyan rounded-3xl p-6 space-y-4 border-t-4 border-t-kaaf-cyanLight">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                        <h3 class="text-lg font-black text-white font-ibm">TikTok</h3>
+                        <i class="fa-brands fa-tiktok text-2xl text-kaaf-cyanLight"></i>
+                    </div>
+                    <ul class="space-y-2 text-xs sm:text-sm text-gray-200">
+                        <li>• فيديوهات قصيرة ممتعة وسريعة الإيقاع.</li>
+                        <li>• تحديات الشطرنج والمنافسات التفاعلية.</li>
+                        <li>• تجارب إبداعية مبتكرة للمنتجات.</li>
+                        <li>• الوصول لجمهور الألعاب والهوايات.</li>
+                    </ul>
+                </div>
+
+                <!-- Snapchat -->
+                <div class="glass-gold rounded-3xl p-6 space-y-4 border-t-4 border-t-yellow-400">
+                    <div class="flex items-center justify-between border-b border-kaaf-gold/30 pb-3">
+                        <h3 class="text-lg font-black text-white font-ibm">Snapchat</h3>
+                        <i class="fa-brands fa-snapchat text-2xl text-yellow-300"></i>
+                    </div>
+                    <ul class="space-y-2 text-xs sm:text-sm text-gray-200">
+                        <li>• توصيات شخصية قريبة من المتابعين.</li>
+                        <li>• مشاركة التجارب اليومية بعفوية.</li>
+                        <li>• قصص تعرّف بالمنتج أمام جمهور متفاعل.</li>
+                    </ul>
+                </div>
+
+                <!-- YouTube -->
+                <div class="glass-navy rounded-3xl p-6 space-y-4 border-t-4 border-t-rose-500">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                        <h3 class="text-lg font-black text-white font-ibm">YouTube</h3>
+                        <i class="fa-brands fa-youtube text-2xl text-rose-500"></i>
+                    </div>
+                    <ul class="space-y-2 text-xs sm:text-sm text-gray-200">
+                        <li>• مراجعات تفصيلية أطول للمنتجات.</li>
+                        <li>• تجارب ومباريات مرتبطة بالشطرنج.</li>
+                        <li>• شروحات وعروض توضيحية متكاملة.</li>
+                        <li>• محتوى مخصص عندما يناسب صانع المحتوى.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 08 — CAMPAIGN EXECUTION PLAN                                      -->
+        <!-- ========================================================================= -->
+        <section id="execution-plan" class="reveal-section space-y-8">
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-cyan/30 text-kaaf-cyanLight font-black text-xs border border-kaaf-cyan/50">08</span>
+                    <span class="text-xs font-bold text-kaaf-cyanLight font-ibm uppercase tracking-wider">CAMPAIGN EXECUTION WORKFLOW</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">من اختيار المشاهير إلى نشر المحتوى.. خطوات منظمة</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                <!-- Phase 01 -->
+                <div class="glass-navy rounded-3xl p-5 space-y-3 border-t-4 border-t-kaaf-cyanLight">
+                    <span class="px-2.5 py-0.5 rounded-full bg-kaaf-blue/40 text-kaaf-cyanLight font-ibm text-[10px] font-black">PHASE 01</span>
+                    <h3 class="text-sm font-black text-white">إعداد الحملة</h3>
+                    <ul class="space-y-1.5 text-[11px] text-gray-300">
+                        <li>• مراجعة منتجات مربع الشطرنج.</li>
+                        <li>• تحديد أهداف الحملة بوضوح.</li>
+                        <li>• تحديد فئات المشاهير المناسبة.</li>
+                        <li>• اختيار المنتجات المخصصة للإهداء.</li>
+                        <li>• تطوير المفاهيم الإبداعية.</li>
+                    </ul>
+                </div>
+
+                <!-- Phase 02 -->
+                <div class="glass-navy rounded-3xl p-5 space-y-3 border-t-4 border-t-kaaf-blueLight">
+                    <span class="px-2.5 py-0.5 rounded-full bg-kaaf-blue/40 text-kaaf-cyanLight font-ibm text-[10px] font-black">PHASE 02</span>
+                    <h3 class="text-sm font-black text-white">البحث واختيار المؤثرين</h3>
+                    <ul class="space-y-1.5 text-[11px] text-gray-300">
+                        <li>• البحث عن صناع المحتوى المناسبين.</li>
+                        <li>• تقييم ملاءمة الجمهور المستهدف.</li>
+                        <li>• مراجعة جودة المحتوى المنشور.</li>
+                        <li>• ترشيح القائمة المختصرة للمؤثرين.</li>
+                        <li>• تنسيق التوفر وشروط التعاون.</li>
+                    </ul>
+                </div>
+
+                <!-- Phase 03 -->
+                <div class="glass-gold rounded-3xl p-5 space-y-3 border-t-4 border-t-kaaf-gold">
+                    <span class="px-2.5 py-0.5 rounded-full bg-kaaf-gold/25 text-kaaf-goldLight font-ibm text-[10px] font-black">PHASE 03</span>
+                    <h3 class="text-sm font-black text-white">التنسيق وتوصيل المنتج</h3>
+                    <ul class="space-y-1.5 text-[11px] text-gray-200">
+                        <li>• تأكيد المنتج المختار للإهداء.</li>
+                        <li>• تنسيق شحن وتوصيل المنتج.</li>
+                        <li>• الاتفاق على صيغة المحتوى.</li>
+                        <li>• تأكيد المنصات ومواعيد النشر.</li>
+                        <li>• اعتماد التوجه الإبداعي.</li>
+                    </ul>
+                </div>
+
+                <!-- Phase 04 -->
+                <div class="glass-cyan rounded-3xl p-5 space-y-3 border-t-4 border-t-kaaf-cyan">
+                    <span class="px-2.5 py-0.5 rounded-full bg-kaaf-cyan/25 text-kaaf-cyanLight font-ibm text-[10px] font-black">PHASE 04</span>
+                    <h3 class="text-sm font-black text-white">نشر المحتوى</h3>
+                    <ul class="space-y-1.5 text-[11px] text-gray-300">
+                        <li>• متابعة مراحل إنتاج المحتوى.</li>
+                        <li>• تنسيق جداول النشر المعتمدة.</li>
+                        <li>• التأكد من الإشارات وروابط المتجر.</li>
+                        <li>• التحقق من مطابقة المحتوى لمتطلبات الحملة.</li>
+                    </ul>
+                </div>
+
+                <!-- Phase 05 -->
+                <div class="glass-navy rounded-3xl p-5 space-y-3 border-t-4 border-t-emerald-400">
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-ibm text-[10px] font-black">PHASE 05</span>
+                    <h3 class="text-sm font-black text-white">المتابعة والتقارير</h3>
+                    <ul class="space-y-1.5 text-[11px] text-gray-300">
+                        <li>• جمع روابط المحتوى المنشور.</li>
+                        <li>• توثيق المؤثرين المشاركين.</li>
+                        <li>• رصد المشاهدات والتفاعل المتاح.</li>
+                        <li>• مراجعة استجابة الجمهور.</li>
+                        <li>• إعداد تقرير أداء الحملة.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 09 — PERFORMANCE MEASUREMENT                                      -->
+        <!-- ========================================================================= -->
+        <section id="measurement" class="reveal-section space-y-8">
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-blue/35 text-kaaf-cyanLight font-black text-xs border border-kaaf-blueLight/50">09</span>
+                    <span class="text-xs font-bold text-kaaf-cyanLight font-ibm uppercase tracking-wider">PERFORMANCE MEASUREMENT &amp; KPIs</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">نقيس أثر الحملة.. ونتابع تفاعل الجمهور مع العلامة التجارية</h2>
+                <p class="text-xs sm:text-sm text-gray-300">الهدف من التقارير هو تحديد صناع المحتوى وصيغ المحتوى التي حققت أقوى استجابة وتفاعل من الجمهور، دون تقديم وعود رقمية مضمونة مسبقًا.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Brand Awareness -->
+                <div class="glass-navy rounded-3xl p-6 space-y-3 border-t-4 border-t-kaaf-cyanLight">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                        <h3 class="text-base font-black text-white">الوعي بالعلامة</h3>
+                        <i class="fa-solid fa-eye text-kaaf-cyanLight"></i>
+                    </div>
+                    <ul class="space-y-2 text-xs text-gray-300">
+                        <li>• إجمالي الوصول (حيثما يتوفر القياس).</li>
+                        <li>• مشاهدات الفيديو.</li>
+                        <li>• مشاهدات القصص (Stories).</li>
+                        <li>• مرات الظهور (Impressions).</li>
+                    </ul>
+                </div>
+
+                <!-- Audience Engagement -->
+                <div class="glass-gold rounded-3xl p-6 space-y-3 border-t-4 border-t-kaaf-gold">
+                    <div class="flex items-center justify-between border-b border-kaaf-gold/30 pb-3">
+                        <h3 class="text-base font-black text-white">تفاعل الجمهور</h3>
+                        <i class="fa-solid fa-heart text-kaaf-gold"></i>
+                    </div>
+                    <ul class="space-y-2 text-xs text-gray-200">
+                        <li>• الإعجابات (Likes).</li>
+                        <li>• التعليقات (Comments).</li>
+                        <li>• المشاركات (Shares).</li>
+                        <li>• مرات الحفظ (Saves) ومعدل التفاعل.</li>
+                    </ul>
+                </div>
+
+                <!-- Traffic & Interest -->
+                <div class="glass-cyan rounded-3xl p-6 space-y-3 border-t-4 border-t-kaaf-blueLight">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                        <h3 class="text-base font-black text-white">الزيارات والاهتمام</h3>
+                        <i class="fa-solid fa-arrow-pointer text-kaaf-cyanLight"></i>
+                    </div>
+                    <ul class="space-y-2 text-xs text-gray-300">
+                        <li>• الزيارات إلى متجر Chess Square.</li>
+                        <li>• النقرات على روابط المتجر (حيثما يتوفر التتبع).</li>
+                        <li>• زيارات صفحات المنتجات (عند تهيئة التحليلات).</li>
+                        <li>• الاستفسارات وأسئلة الجمهور.</li>
+                    </ul>
+                </div>
+
+                <!-- Commercial Indicators -->
+                <div class="glass-navy rounded-3xl p-6 space-y-3 border-t-4 border-t-emerald-400">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                        <h3 class="text-base font-black text-white">المؤشرات التجارية</h3>
+                        <i class="fa-solid fa-bag-shopping text-emerald-300"></i>
+                    </div>
+                    <ul class="space-y-2 text-xs text-gray-300">
+                        <li>• الطلبات المرتبطة بالحملة (حيثما يتوفر التتبع).</li>
+                        <li>• أداء المنتجات التي تم الترويج لها.</li>
+                        <li>• مستوى اهتمام الجمهور بفئات منتجات محددة.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 10 — WHY KAAF GROUP?                                              -->
+        <!-- ========================================================================= -->
+        <section id="why-kaaf" class="reveal-section space-y-8">
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-gold/20 text-kaaf-goldLight font-black text-xs border border-kaaf-gold/45">10</span>
+                    <span class="text-xs font-bold text-kaaf-goldLight font-ibm uppercase tracking-wider">WHY KAAF GROUP?</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">شريكك في تحويل التعاون مع المشاهير إلى حملة تسويقية منظمة</h2>
+            </div>
+
+            <div class="glass-navy rounded-[32px] p-7 sm:p-10 shadow-web-card space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs sm:text-sm text-gray-100">
+                    <div class="p-4 rounded-2xl bg-black/50 border border-white/10 flex items-center gap-3"><i class="fa-solid fa-chess-king text-kaaf-gold"></i><span>دراسة طبيعة العلامة التجارية ومنتجاتها.</span></div>
+                    <div class="p-4 rounded-2xl bg-black/50 border border-white/10 flex items-center gap-3"><i class="fa-solid fa-layer-group text-kaaf-cyanLight"></i><span>تحديد فئات المشاهير المناسبة.</span></div>
+                    <div class="p-4 rounded-2xl bg-black/50 border border-white/10 flex items-center gap-3"><i class="fa-solid fa-magnifying-glass text-kaaf-cyanLight"></i><span>البحث عن صناع المحتوى الملائمين.</span></div>
+                    <div class="p-4 rounded-2xl bg-black/50 border border-white/10 flex items-center gap-3"><i class="fa-solid fa-handshake text-kaaf-gold"></i><span>التنسيق الكامل مع المشاهير.</span></div>
+                    <div class="p-4 rounded-2xl bg-black/50 border border-white/10 flex items-center gap-3"><i class="fa-solid fa-gift text-kaaf-gold"></i><span>تنظيم آلية إرسال المنتجات والهدايا.</span></div>
+                    <div class="p-4 rounded-2xl bg-black/50 border border-white/10 flex items-center gap-3"><i class="fa-solid fa-lightbulb text-kaaf-purpleLight"></i><span>وضع أفكار المحتوى الإعلاني.</span></div>
+                    <div class="p-4 rounded-2xl bg-black/50 border border-white/10 flex items-center gap-3"><i class="fa-solid fa-calendar-check text-kaaf-cyanLight"></i><span>متابعة مواعيد النشر بدقة.</span></div>
+                    <div class="p-4 rounded-2xl bg-black/50 border border-white/10 flex items-center gap-3"><i class="fa-solid fa-link text-kaaf-cyanLight"></i><span>توثيق جميع المنشورات والروابط.</span></div>
+                    <div class="p-4 rounded-2xl bg-black/50 border border-white/10 flex items-center gap-3"><i class="fa-solid fa-file-lines text-kaaf-gold"></i><span>إعداد تقارير أداء الحملة.</span></div>
+                </div>
+
+                <!-- Strategic Distinction Callout -->
+                <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-l from-kaaf-gold/20 via-kaaf-cardBg to-kaaf-navyDeep border border-kaaf-gold/45">
+                    <p class="text-xs sm:text-sm text-gray-100 leading-relaxed font-semibold">
+                        <strong class="text-kaaf-goldLight">الفرق الجوهري:</strong> هناك فارق كبير بين مجرد إرسال منتجات عشوائية للمشاهير، وبين إدارة حملة تسويقية متكاملة بأهداف واضحة، وصناع محتوى منتقين بعناية، وأفكار إبداعية مخصصة، وتوثيق وقياس للأداء.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 11 — COMMERCIAL OFFER (NO PRICES INVENTED)                        -->
+        <!-- ========================================================================= -->
+        <section id="commercial-offer" class="reveal-section space-y-8">
+            <div class="text-center max-w-3xl mx-auto space-y-2.5">
+                <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-kaaf-gold/25 border border-kaaf-gold/60 text-kaaf-goldLight text-xs font-black">
+                    <i class="fa-solid fa-crown text-kaaf-gold"></i>
+                    <span>11 • COMMERCIAL OFFER &amp; COLLABORATION MECHANISM</span>
+                </div>
+                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">استثمارك في انتشار علامتك التجارية</h2>
+            </div>
+
+            <!-- Premium Offer Card (Without inventing any prices) -->
+            <div class="relative overflow-hidden rounded-[32px] p-8 sm:p-12 lg:p-14 bg-gradient-to-br from-kaaf-cardBg via-kaaf-slate to-[#1B1405] border-2 border-kaaf-gold shadow-glow-gold backdrop-blur-xl">
+                <div class="kaaf-gold-ribbon absolute top-0 left-0 right-0"></div>
+
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Scope Description (7 Cols) -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-kaaf-gold/20 border border-kaaf-gold/50 text-kaaf-goldLight text-xs font-black font-ibm tracking-wider">
+                            INFLUENCER MARKETING CAMPAIGN
+                        </span>
+                        <h3 class="text-2xl sm:text-3xl font-black text-white">حملة التسويق عبر المشاهير وصناع المحتوى</h3>
+                        <p class="text-sm sm:text-base text-gray-200 leading-relaxed">
+                            خدمة إدارة وتنفيذ حملة تسويقية بالتعاون مع المشاهير وصناع المحتوى، تشمل اختيار الشخصيات المناسبة، والتنسيق معهم، وتقديم منتجات مربع الشطرنج كهدايا مقابل تنفيذ المحتوى الإعلاني المتفق عليه، ومتابعة النشر وتوثيق النتائج.
+                        </p>
+
+                        <!-- Commercial Note Box -->
+                        <div class="p-4 sm:p-5 rounded-2xl bg-black/60 border border-kaaf-cyan/40 flex items-start gap-3">
+                            <i class="fa-solid fa-file-invoice text-kaaf-cyanLight text-lg mt-0.5 shrink-0"></i>
+                            <div class="space-y-1">
+                                <span class="text-xs font-ibm font-black text-kaaf-cyanLight block">COMMERCIAL NOTE</span>
+                                <p class="text-xs sm:text-sm text-white font-bold">
+                                    "تم توضيح القيمة المالية للخدمة وتفاصيل عرض السعر في عرض السعر المرفق."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Prominent Product Gifting Highlight Box (5 Cols) -->
+                    <div class="lg:col-span-5">
+                        <div class="rounded-3xl bg-black/85 border-2 border-kaaf-gold p-7 sm:p-9 text-center space-y-5 shadow-2xl">
+                            <div class="w-16 h-16 rounded-2xl bg-kaaf-gold/20 border border-kaaf-gold text-kaaf-goldLight flex items-center justify-center text-3xl mx-auto shadow-glow-gold">
+                                <i class="fa-solid fa-gift"></i>
+                            </div>
+
+                            <div class="space-y-2">
+                                <span class="text-xs text-kaaf-goldLight block font-ibm font-black uppercase tracking-wider">PRODUCT GIFTING MECHANISM</span>
+                                <h4 class="text-xl font-black text-white">آلية التعاون بالإهداء</h4>
+                                <p class="text-xs sm:text-sm text-gray-200 leading-relaxed font-medium pt-1">
+                                    "يتم تقديم منتج من متجر مربع الشطرنج للمشهور كهدية ضمن آلية التعاون، ليقوم بتجربته وتقديم محتوى إعلاني يعرض المنتج لجمهوره."
+                                </p>
+                            </div>
+
+                            <a href="#closing" class="w-full inline-flex items-center justify-center gap-2 py-4 px-6 rounded-2xl bg-gradient-to-r from-kaaf-gold via-amber-400 to-kaaf-goldLight text-kaaf-navy font-black text-xs sm:text-sm hover:brightness-110 shadow-glow-gold transition">
+                                <span>الانتقال إلى الخطوة التالية</span>
+                                <i class="fa-solid fa-arrow-left text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 12 — CLOSING                                                      -->
+        <!-- ========================================================================= -->
+        <section id="closing" class="reveal-section relative rounded-[32px] overflow-hidden p-8 sm:p-16 bg-gradient-to-br from-kaaf-cardBg via-kaaf-slate to-kaaf-navyDeep border border-kaaf-gold/50 text-center space-y-8 shadow-web-card">
+            <div class="kaaf-gold-ribbon absolute top-0 left-0 right-0"></div>
+
+            <!-- Dual Brand Icons -->
+            <div class="flex items-center justify-center gap-5">
+                <div class="w-16 h-16 rounded-2xl overflow-hidden border-2 border-kaaf-gold shadow-glow-gold p-0.5 bg-black">
+                    <img src="https://i.ibb.co/qLQcG9vr/Whats-App-Image-2026-08-26-at-11-29-58.jpg" alt="KAAF Group" class="w-full h-full object-cover rounded-xl">
+                </div>
+                <span class="text-kaaf-gold text-xl font-black"><i class="fa-solid fa-handshake"></i></span>
+                <div class="w-16 h-16 rounded-2xl border-2 border-kaaf-gold shadow-glow-gold bg-kaaf-navyDeep flex items-center justify-center text-kaaf-goldLight text-3xl">
+                    <i class="fa-solid fa-chess-knight"></i>
+                </div>
+            </div>
+
+            <div class="max-w-3xl mx-auto space-y-4">
+                <h2 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+                    خلّوا جمهورًا جديدًا يكتشف عالم مربع الشطرنج
+                </h2>
+
+                <p class="text-sm sm:text-base text-gray-200 leading-relaxed max-w-2xl mx-auto font-medium">
+                    من خلال التعاون مع صناع المحتوى المناسبين، نسعى إلى تقديم منتجات <strong class="text-white">مربع الشطرنج</strong> بطريقة أكثر قربًا من الجمهور، وتحويل المنتجات من مجرد عناصر معروضة في متجر إلكتروني إلى تجارب حقيقية يراها الجمهور ويتفاعل معها ويكتشف من خلالها العلامة التجارية.
+                </p>
+            </div>
+
+            <!-- CTA Button -->
+            <div class="pt-1">
+                <a href="https://kaafmarketing.sa/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 px-9 py-4 rounded-2xl bg-gradient-to-r from-kaaf-gold via-amber-400 to-kaaf-goldLight hover:brightness-110 text-kaaf-navy font-black text-sm sm:text-base shadow-glow-gold transition-transform hover:-translate-y-0.5">
+                    <span>ابدأ الحملة مع KAAF Group</span>
+                    <i class="fa-solid fa-arrow-left text-xs"></i>
+                </a>
+            </div>
+
+            <!-- Presenter & Client Official Cards -->
+            <div class="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4 text-right pt-2">
+                <div class="p-5 rounded-2xl bg-black/60 border border-kaaf-gold/40 space-y-1.5">
+                    <div class="text-xs font-bold text-kaaf-goldLight flex items-center gap-2">
+                        <i class="fa-solid fa-building text-kaaf-gold"></i>
+                        <span>مقدم العرض (Presented by)</span>
+                    </div>
+                    <div class="text-base font-black text-white font-ibm">KAAF Group</div>
+                    <p class="text-xs text-gray-300">شركة كاف النمو الإبداعي</p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-black/60 border border-kaaf-cyan/40 space-y-1.5">
+                    <div class="text-xs font-bold text-kaaf-cyanLight flex items-center gap-2">
+                        <i class="fa-solid fa-chess-knight text-kaaf-cyanLight"></i>
+                        <span>العميل (Client)</span>
+                    </div>
+                    <div class="text-base font-black text-white font-ibm">Chess Square</div>
+                    <p class="text-xs text-gray-300">مربع الشطرنج</p>
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-white/10 text-xs text-gray-400 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div>وثيقة خطة التسويق عبر المؤثرين • شركة كاف النمو الإبداعي – KAAF Group</div>
+                <div class="text-gray-400">مربع الشطرنج – Chess Square • Product Gifting Campaign</div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- INTERACTIVE CANVAS & NAVIGATION SCRIPT -->
+    <script>
+        (function() {
+            const canvas = document.getElementById('interactive-bg-canvas');
+            const ctx = canvas.getContext('2d');
+
+            let width, height;
+            let particles = [];
+            const particleCount = 50;
+            const colors = ['#0A4C86', '#06B6D4', '#D4AF37', '#67E8F9', '#F6DF90'];
+
+            let mouse = {
+                x: null,
+                y: null,
+                radius: 150
+            };
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+
+            window.addEventListener('resize', resize);
+            window.addEventListener('mousemove', function(e) {
+                mouse.x = e.clientX;
+                mouse.y = e.clientY;
+            });
+            window.addEventListener('mouseout', function() {
+                mouse.x = null;
+                mouse.y = null;
+            });
+
+            window.addEventListener('touchmove', function(e) {
+                if (e.touches.length > 0) {
+                    mouse.x = e.touches[0].clientX;
+                    mouse.y = e.touches[0].clientY;
+                }
+            }, { passive: true });
+            window.addEventListener('touchend', function() {
+                mouse.x = null;
+                mouse.y = null;
+            });
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.vx = (Math.random() - 0.5) * 0.7;
+                    this.vy = (Math.random() - 0.5) * 0.7;
+                    this.radius = Math.random() * 2.4 + 1.3;
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                    this.baseAlpha = Math.random() * 0.45 + 0.25;
+                }
+
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+
+                    if (this.x < 0 || this.x > width) this.vx *= -1;
+                    if (this.y < 0 || this.y > height) this.vy *= -1;
+
+                    if (mouse.x !== null && mouse.y !== null) {
+                        let dx = mouse.x - this.x;
+                        let dy = mouse.y - this.y;
+                        let distance = Math.sqrt(dx * dx + dy * dy);
+                        if (distance < mouse.radius) {
+                            let force = (mouse.radius - distance) / mouse.radius;
+                            let directionX = (dx / distance) * force * 2.6;
+                            let directionY = (dy / distance) * force * 2.6;
+                            this.x -= directionX;
+                            this.y -= directionY;
+                        }
+                    }
+                }
+
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.globalAlpha = this.baseAlpha;
+                    ctx.fill();
+                }
+            }
+
+            function init() {
+                resize();
+                particles = [];
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push(new Particle());
+                }
+            }
+
+            function connect() {
+                const maxDistance = 145;
+                for (let a = 0; a < particles.length; a++) {
+                    for (let b = a + 1; b < particles.length; b++) {
+                        let dx = particles[a].x - particles[b].x;
+                        let dy = particles[a].y - particles[b].y;
+                        let distance = Math.sqrt(dx * dx + dy * dy);
+
+                        if (distance < maxDistance) {
+                            let opacity = (1 - (distance / maxDistance)) * 0.22;
+                            ctx.beginPath();
+                            ctx.moveTo(particles[a].x, particles[a].y);
+                            ctx.lineTo(particles[b].x, particles[b].y);
+                            ctx.strokeStyle = '#06B6D4';
+                            ctx.globalAlpha = opacity;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                ctx.globalAlpha = 1;
+
+                for (let i = 0; i < particles.length; i++) {
+                    particles[i].update();
+                    particles[i].draw();
+                }
+                connect();
+
+                requestAnimationFrame(animate);
+            }
+
+            function initInteractions() {
+                const mobileBtn = document.getElementById('mobile-menu-btn');
+                const mobileDrawer = document.getElementById('mobile-nav-drawer');
+                const mobileItems = document.querySelectorAll('.mobile-nav-item');
+
+                if (mobileBtn && mobileDrawer) {
+                    mobileBtn.addEventListener('click', function() {
+                        mobileDrawer.classList.toggle('hidden');
+                    });
+                    mobileItems.forEach(item => {
+                        item.addEventListener('click', function() {
+                            mobileDrawer.classList.add('hidden');
+                        });
+                    });
+                }
+
+                // Active Section Indicator in Sticky Navigation Bar
+                const sections = document.querySelectorAll('main section[id]');
+                const navLinks = document.querySelectorAll('#desktop-nav .nav-link');
+
+                function updateActiveNav() {
+                    let currentId = '';
+                    const scrollPos = window.scrollY + 180;
+                    sections.forEach(section => {
+                        if (scrollPos >= section.offsetTop && scrollPos < section.offsetTop + section.offsetHeight) {
+                            currentId = section.getAttribute('id');
+                        }
+                    });
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === '#' + currentId) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+
+                window.addEventListener('scroll', updateActiveNav, { passive: true });
+                updateActiveNav();
+
+                // Scroll Reveal Observer
+                const revealElements = document.querySelectorAll('.reveal-section');
+                if ('IntersectionObserver' in window) {
+                    const observer = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('is-visible');
+                            }
+                        });
+                    }, { threshold: 0.08 });
+                    revealElements.forEach(el => observer.observe(el));
+                } else {
+                    revealElements.forEach(el => el.classList.add('is-visible'));
+                }
+            }
+
+            window.onload = function() {
+                init();
+                animate();
+                initInteractions();
+            };
+        })();
+    </script>
+</body>
+</html>
